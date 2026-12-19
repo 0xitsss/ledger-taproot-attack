@@ -8,10 +8,8 @@ arXiv:2612.18307v1 and appends verified key recoveries to a local JSONL file.
 `taproot-lattice` is an independent Rust implementation of zero-suffix and
 fixed common-suffix HNP methods from arXiv:2612.18307v1, Section III-C, for
 Taproot key-path signatures. Its evaluation in this workspace uses synthetic
-data. See
-[Verification status](#verification-status) for the scope of the results and
-[`docs/paper-comparison.md`](docs/paper-comparison.md) for the row-by-row
-comparison with the paper and the remaining limitations.
+data. See [Verification status](#verification-status) for the scope of the
+results and the remaining limitations.
 
 The crate builds four binaries:
 
@@ -799,11 +797,9 @@ under `out/synthetic-demo/`.
 
 `examples/lattice_bench.rs` builds deterministic weak-nonce BIP340 records,
 writes them through the normal Parquet writer, and times only `run_lattice`;
-fixture generation, Parquet writing, and process startup are excluded. Raw
-measurements are in
-[`docs/performance/lattice-benchmarks.csv`](docs/performance/lattice-benchmarks.csv)
-with host/build metadata in
-[`docs/performance/benchmark-environment.json`](docs/performance/benchmark-environment.json).
+fixture generation, Parquet writing, and process startup are excluded. The
+benchmark script writes the raw measurements and host/build metadata under
+`docs/performance/`; those generated artifacts are not committed.
 
 Regenerate the CSV and all three plots in release mode:
 
@@ -823,14 +819,8 @@ Linux x86_64; builds are release, with the default paper calibration
 | Window size | 8 keys on 8 workers, median of 3 | 5.45 s at `b=6, m=52`; 3.17 s at `b=7, m=44`; 1.99 s at `b=8, m=37` |
 
 Each of the 19 benchmark runs recovered every generated key with zero invalid
-records. Thread and key scaling use one run per point; the window chart uses
-the median of three runs and shows the min–max whisker.
-
-![Worker-thread scaling](docs/performance/thread-scaling.png)
-
-![Key-count scaling](docs/performance/key-scaling.png)
-
-![Window-size scaling by bias](docs/performance/window-size.png)
+records. Thread and key scaling use one run per point; the window workload uses
+the median of three runs and reports the min–max range.
 
 ## Verification status
 
