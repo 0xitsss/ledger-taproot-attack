@@ -1,0 +1,44 @@
+[package]
+name = "taproot-audit"
+version = "0.1.0"
+edition = "2021"
+autobins = false
+
+[[bin]]
+name = "taproot-scan"
+path = "src/bin/scan.rs"
+
+[[bin]]
+name = "taproot-fastcheck"
+path = "src/bin/fastcheck.rs"
+
+[[bin]]
+name = "taproot-lattice"
+path = "src/bin/lattice.rs"
+
+[[bin]]
+name = "taproot-filter"
+path = "src/bin/filter.rs"
+
+[dependencies]
+anyhow = "1"
+arrow = { version = "57", default-features = false }
+bitcoin = "0.32"
+bitcoincore-rpc = "0.19"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4", features = ["derive", "env"] }
+env_logger = "0.11"
+hex = "0.4"
+k256 = { version = "0.13", default-features = false, features = ["arithmetic"] }
+log = "0.4"
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+parquet = { version = "57", default-features = false, features = ["arrow", "zstd"] }
+rayon = "1"
+redb = "5"
+secp256k1 = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+sha2 = "0.10"
+tempfile = "3"
